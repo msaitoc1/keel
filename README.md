@@ -12,4 +12,6 @@ A small team works behind every request:
 
 Commands: `/keel:undo [n]`, `/keel:cost [days]`, `/keel:audit`, `/keel:goal <what, for whom>`, `/keel:map`.
 
-Try it: `claude --plugin-dir ./keel`. Needs python3 and git.
+Install: `claude plugin marketplace add msaitoc1/keel && claude plugin install keel@keel`
+
+Or try it without installing: `claude --plugin-dir ./keel`. Needs python3 and git.
