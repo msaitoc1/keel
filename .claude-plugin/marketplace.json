@@ -1,0 +1,8 @@
+{
+  "name": "keel",
+  "owner": { "name": "mia" },
+  "description": "Keel: keeps vibe-coded projects from exploding.",
+  "plugins": [
+    { "name": "keel", "source": "./", "description": "Tiny project map, root-cause routing, cost tracking, audits and one-command undo." }
+  ]
+}

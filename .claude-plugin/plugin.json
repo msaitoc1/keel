@@ -1,0 +1,9 @@
+{
+  "name": "keel",
+  "displayName": "Keel",
+  "version": "0.2.0",
+  "description": "Stops vibe-coded projects from exploding: a tiny auto project map in every request, root-cause warnings on repeat bugs, and one-command undo.",
+  "author": { "name": "mia" },
+  "license": "MIT",
+  "keywords": ["vibe-coding", "context", "checkpoints", "debugging"]
+}

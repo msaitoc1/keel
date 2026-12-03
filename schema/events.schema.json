@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "keel/events.v1",
+  "title": "Keel event (one JSON object per line in .keel/log/events.jsonl)",
+  "type": "object",
+  "required": ["v", "ts", "type"],
+  "properties": {
+    "v": { "const": 1 },
+    "ts": { "type": "string", "format": "date-time", "description": "UTC" },
+    "type": { "enum": ["session", "prompt", "checkpoint", "edit", "duplicate", "turn", "agent", "undo", "goal"] },
+    "session": { "type": ["string", "null"] },
+    "turn": { "type": "integer", "description": "Increments once per user prompt, per project" }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "session" } } }, "then": { "properties": {
+      "source": { "type": ["string", "null"] }, "files": { "type": "integer" }, "symbols": { "type": "integer" },
+      "stack": { "type": "array", "items": { "type": "string" } }, "langs": { "type": "object" } } } },
+    { "if": { "properties": { "type": { "const": "prompt" } } }, "then": { "properties": {
+      "route": { "enum": ["bug", "design", "refactor", "feature", "question", "chore"] },
+      "repeat_bug": { "type": "boolean" }, "chars": { "type": "integer" },
+      "text": { "type": "string", "maxLength": 120 } } } },
+    { "if": { "properties": { "type": { "const": "checkpoint" } } }, "then": { "properties": { "sha": { "type": "string" } } } },
+    { "if": { "properties": { "type": { "const": "edit" } } }, "then": { "properties": {
+      "tool": { "type": "string" }, "file": { "type": "string" },
+      "added": { "type": "integer" }, "removed": { "type": "integer" } } } },
+    { "if": { "properties": { "type": { "const": "duplicate" } } }, "then": { "properties": {
+      "file": { "type": "string" }, "name": { "type": "string" }, "existing": { "type": "string" }, "at": { "type": "string" } } } },
+    { "if": { "properties": { "type": { "enum": ["turn", "agent"] } } }, "then": { "properties": {
+      "route": { "type": ["string", "null"] }, "files": { "type": "array", "items": { "type": "string" } },
+      "duration_s": { "type": ["number", "null"] }, "agent_type": { "type": ["string", "null"] },
+      "input": { "type": "integer" }, "output": { "type": "integer" },
+      "cache_write": { "type": "integer" }, "cache_read": { "type": "integer" },
+      "cost_usd": { "type": "number", "description": "Estimate at Anthropic API list prices" },
+      "models": { "type": "object", "description": "Same token and cost fields, per model id" } } } }
+  ]
+}
