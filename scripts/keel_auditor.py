@@ -1,4 +1,4 @@
-"""Auditor: reads Tracker + Librarian data and proposes cheaper, cleaner changes. No model calls."""
+"""Auditor: audits the user's project (never Keel itself) from Tracker + Librarian data. No model calls."""
 import json, os, re, time
 from collections import defaultdict
 from keel_common import keel_dir, now_iso
@@ -125,7 +125,7 @@ def run_audit(root):
     d = keel_dir(root)
     with open(os.path.join(d, "audit.json"), "w") as f:
         json.dump(report, f, indent=1)
-    md = [f"# Keel audit ({report['generated'][:10]}): ${total:.2f} tracked over {len(turns)} replies"]
+    md = [f"# Project audit ({report['generated'][:10]}): ${total:.2f} spent on this project over {len(turns)} replies"]
     md += [f"{i}. {f['title']} {f['action']}" for i, f in enumerate(findings[:6], 1)] or ["Nothing worth fixing."]
     with open(os.path.join(d, "audit.md"), "w") as f:
         f.write("\n".join(md) + "\n")

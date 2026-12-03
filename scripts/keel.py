@@ -76,7 +76,7 @@ def on_session_start(data):
     ctx = text
     findings = keel_auditor.load_findings(root)
     if findings and findings[0]["severity"] >= 2:
-        ctx += "\nTop Keel audit finding: " + findings[0]["title"] + " " + findings[0]["action"]
+        ctx += "\nTop project audit finding: " + findings[0]["title"] + " " + findings[0]["action"]
     msg = None
     if data.get("source") not in ("compact", "resume"):
         what = ", ".join(info["stack"][:3]) or ", ".join(list(info["langs"])[:2]) or "empty project"

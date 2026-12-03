@@ -75,6 +75,6 @@ def route(prompt, history, hot_files, goal, audit_findings):
     if r in ("bug", "feature", "refactor"):
         for f in audit_findings or []:
             if tp & set(f.get("keywords", [])):
-                ctx.append("Related Keel audit finding: " + f["title"])
+                ctx.append("Related project audit finding: " + f["title"])
                 break
     return r, ctx, user, repeat, sorted(tp)[:20]

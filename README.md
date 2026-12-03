@@ -7,7 +7,7 @@ A small team works behind every request:
 - **Librarian** keeps a tiny project map (goal, stack, the helpers to reuse) in every session, and flags it the moment Claude writes a function that already exists.
 - **Diagnoser** routes each request (bug, feature, refactor...) for free, with no model call. Repeat bugs go to a fresh-context **Debugger** for the root cause instead of another patch.
 - **Tracker** logs prompts, edits and token cost to `.keel/log/events.jsonl` (format: `schema/events.schema.json`).
-- **Auditor** runs in the background and points at fix loops, costly files, duplicate and dead code.
+- **Auditor** reviews *your project* in the background: where its spend goes, fix loops, structure that won't fit the goal, copied and dead code.
 - **Undo** any request: `/keel:undo`. Your own git is never touched.
 
 Commands: `/keel:undo [n]`, `/keel:cost [days]`, `/keel:audit`, `/keel:goal <what, for whom>`, `/keel:map`.
