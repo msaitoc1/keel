@@ -15,3 +15,6 @@ Commands: `/keel:undo [n]`, `/keel:cost [days]`, `/keel:audit`, `/keel:goal <wha
 Install: `claude plugin marketplace add msaitoc1/keel && claude plugin install keel@keel`
 
 Or try it without installing: `claude --plugin-dir ./keel`. Needs python3 and git.
+
+---
+Copyright (c) 2026 mia. All rights reserved.
